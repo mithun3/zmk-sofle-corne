@@ -17,6 +17,8 @@ ZMK firmware config for two split keyboards. Both build from this repo on ZMK `v
 
 ZMK picks each keyboard's `.keymap` and `.conf` by name, so the two never mix.
 
+New to the Sofle? See the [Eyelash Sofle keymap guide](docs/eyelash-sofle-keymap.md) for all four layers, the Mac clipboard shortcuts, and the Bluetooth and lighting controls.
+
 ## Repo layout
 
 ```
