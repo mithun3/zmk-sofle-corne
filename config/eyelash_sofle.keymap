@@ -71,7 +71,7 @@
 &kp ESC     &kp F1           &kp F2          &kp F3           &kp F4           &kp F5             &mmv MOVE_UP     &kp F6           &kp F7           &kp F8      &kp F9     &kp F10           &trans
 &trans      &kp GRAVE        &mkp LCLK       &mkp MCLK        &mkp RCLK        &mkp MB4           &mmv MOVE_DOWN   &kp PG_UP        &kp HOME         &kp UP      &kp END    &kp MINUS         &kp EQUAL
 &trans      &kp TILDE        &kp LALT        &kp LGUI         &kp LSHFT        &mkp MB5           &mmv MOVE_LEFT   &kp PG_DN        &kp LEFT         &kp DOWN    &kp RIGHT  &kp LEFT_BRACKET  &kp RIGHT_BRACKET
-&trans      &kp LG(Z)        &kp LG(X)       &kp LG(C)        &kp LG(V)        &trans             &mmv MOVE_RIGHT  &trans           &trans           &kp INSERT  &kp F11    &kp F12           &trans
+&trans      &kp LG(Z)        &kp LG(X)       &kp LG(C)        &kp LG(V)        &kp INSERT         &mmv MOVE_RIGHT  &kp C_PREV       &kp C_PP         &kp C_NEXT  &kp F11    &kp F12           &trans
 &kp C_MUTE  &trans           &trans          &trans           &trans           &trans             &mkp LCLK        &trans           &trans           &trans      &trans     &trans
             >;
 
@@ -81,7 +81,7 @@
 
         raise_layer {
             bindings = <
-&kp ESC  &kp UNDER     &kp LPAR        &kp RPAR          &kp LBRC           &kp RBRC        &mmv MOVE_UP     &kp F6  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp F10     &trans
+&kp ESC  &kp UNDER     &kp LPAR        &kp RPAR          &kp LBRC           &kp RBRC        &mmv MOVE_UP     &kp FSLH  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp ASTERISK  &trans
 &trans   &kp GRAVE     &kp LESS_THAN   &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT         &mmv MOVE_DOWN   &trans  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp PLUS    &kp PIPE
 &trans   &kp EXCLAMATION &kp MINUS     &kp PLUS          &kp EQUAL          &kp HASH        &mmv MOVE_LEFT   &trans  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp MINUS   &kp RBRC
 &trans   &kp CARET     &kp SLASH       &kp BACKSLASH     &kp ASTERISK       &trans          &mmv MOVE_RIGHT  &trans  &kp KP_N0        &trans           &trans           &kp PERIOD  &kp KP_ENTER
@@ -89,7 +89,7 @@
             >;
 
             display-name = "RAISE";
-            sensor-bindings = <&scroll_encoder>;
+            sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
         };
 
         adjust_layer {
