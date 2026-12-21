@@ -21,8 +21,8 @@ This skill covers the Eyelash Sofle in this repository. For general ZMK behaviou
 ## Layers in one line each
 
 - BASE (0): alphas, numbers, `caps_lock` tap-dance (Shift, then Caps Word). Joystick directions are arrow keys. Thumbs `&mo 1`, `&mo 2`. Sensor: volume up and down.
-- LOWER (1): F-keys, navigation, Alt/GUI/Shift on S/D/F, Command+Z/X/C/V on Z/X/C/V, media mute, mouse buttons, and mouse move on the inner right column. Sensor: scroll.
-- RAISE (2): numpad, symbols, cursor keys. Sensor: scroll.
+- LOWER (1): F-keys, navigation, Alt/GUI/Shift on S/D/F, Command+Z/X/C/V on Z/X/C/V, media Previous/Play-Pause/Next on N/M/comma (46-48), Insert on B (44), media mute, mouse buttons, and mouse move on the inner right column. Sensor: scroll.
+- RAISE (2): numpad with `/` and `*` beside 7-8-9 (7, 11), symbols, cursor keys. Sensor: screen brightness (`&inc_dec_kp C_BRI_UP C_BRI_DN`).
 - ADJUST (3): Bluetooth profile select and clear, outputs (USB and BLE), RGB modes, `&bootloader`, `&sys_reset`, `&soft_off`. Sensor: scroll.
 
 ## Working rules for this board

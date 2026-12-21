@@ -91,6 +91,8 @@ From [config/eyelash_sofle.keymap](../../../config/eyelash_sofle.keymap):
 - `tri_layer` conditional: `if-layers = <1 2>`, `then-layer = <3>`.
 - `caps_lock` tap-dance: first tap `&kp LSHFT`, second `&caps_word`.
 - `scroll_encoder`: `&msc SCRL_DOWN` and `SCRL_UP`, with a 100 ms tap.
+- Sensor bindings: BASE `&inc_dec_kp C_VOLUME_UP C_VOL_DN`, LOWER and ADJUST `&scroll_encoder`, RAISE `&inc_dec_kp C_BRI_UP C_BRI_DN`.
+- LOWER 46/47/48 are `C_PREV`/`C_PP`/`C_NEXT` and LOWER 44 is `INSERT`. RAISE 7/11 are `FSLH`/`ASTERISK`. Through fall-through, ADJUST 7, 11, 46, and 48 send those too.
 - Each layer has 64 bindings, counted per row (13, 13, 13, 13, 12).
 
 ## Combos
