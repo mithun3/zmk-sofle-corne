@@ -100,6 +100,6 @@ These keys are for maintenance, not daily typing:
 
 ## What stays the same on the upper layers
 
-- On LOWER, RAISE, and ADJUST, the **joystick moves the mouse pointer** and pressing the center **left-clicks**. Turning the knob **scrolls vertically**; pressing it still mutes audio.
+- On LOWER, RAISE, and ADJUST, the **joystick moves the mouse pointer** and pressing the center **left-clicks**. Turning the knob **scrolls vertically** on LOWER and ADJUST, and changes **screen brightness** on RAISE. Pressing it still mutes audio. External monitors may not respond to it.
 - Pointer movement ramps up over 500 ms. Scroll acceleration ramps up over 100 ms with no startup delay. The keymap also scales both pointer movement and scrolling by 2.
 - Keys marked `&trans` in the keymap pass the press down to the next active layer. For example, Space and Backspace keep working while you hold a layer key. When both are held, the keyboard checks **ADJUST, then RAISE, then LOWER, then BASE**. That's why **ADJUST + M** still sends keypad zero, but **ADJUST + W** sends nothing: `W` is explicitly disabled, not transparent.
