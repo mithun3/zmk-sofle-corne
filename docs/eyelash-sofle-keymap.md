@@ -25,7 +25,9 @@ The names in the tables are the keys you would press on BASE. **LOWER + C** mean
 | `S` / `D` / `F` | Option / Command / Shift. Hold them together with the arrow keys as needed. |
 | `Z` / `X` / `C` / `V` | Undo / Cut / Copy / Paste (`Command` plus the letter) |
 | `1` through `0` on the number row | F1 through F10 |
-| Comma / Period / Slash | Insert / F11 / F12 |
+| `N` / `M` / Comma | Previous track / Play-Pause / Next track |
+| `B` | Insert |
+| Period / Slash | F11 / F12 |
 | `Q` / `A` | Backtick / Tilde |
 | `P` / Backslash | Minus / Equals |
 | Semicolon / Apostrophe | Left / right square bracket |
