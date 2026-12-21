@@ -81,7 +81,7 @@
 
         raise_layer {
             bindings = <
-&kp ESC  &kp UNDER     &kp LPAR        &kp RPAR          &kp LBRC           &kp RBRC        &mmv MOVE_UP     &kp F6  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp F10     &trans
+&kp ESC  &kp UNDER     &kp LPAR        &kp RPAR          &kp LBRC           &kp RBRC        &mmv MOVE_UP     &kp FSLH  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp ASTERISK  &trans
 &trans   &kp GRAVE     &kp LESS_THAN   &kp GREATER_THAN  &kp DOUBLE_QUOTES  &kp SQT         &mmv MOVE_DOWN   &trans  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp PLUS    &kp PIPE
 &trans   &kp EXCLAMATION &kp MINUS     &kp PLUS          &kp EQUAL          &kp HASH        &mmv MOVE_LEFT   &trans  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp MINUS   &kp RBRC
 &trans   &kp CARET     &kp SLASH       &kp BACKSLASH     &kp ASTERISK       &trans          &mmv MOVE_RIGHT  &trans  &kp KP_N0        &trans           &trans           &kp PERIOD  &kp KP_ENTER

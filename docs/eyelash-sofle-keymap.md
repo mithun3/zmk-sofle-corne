@@ -72,7 +72,7 @@ The number pad uses `7`/`8`/`9` for keypad 7/8/9, `U`/`I`/`O` for 4/5/6, `J`/`K`
 | `Z` / `X` / `C` / `V` | Caret / Slash / Backslash / Asterisk |
 | `P` / Backslash | Plus / Pipe |
 | Semicolon / Apostrophe | Minus / Closing curly brace |
-| `6` / `0` | F6 / F10 |
+| `6` / `0` | Slash / Asterisk (divide and multiply next to the number pad) |
 
 ## ADJUST: Bluetooth, lighting, and maintenance
 
