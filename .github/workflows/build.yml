@@ -51,8 +51,14 @@ jobs:
         with:
           name: ${{ needs.name.outputs.archive }}
           path: firmware
-      - name: Create release with the firmware files
+      - name: Create or update the release with the firmware files
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" firmware/*.uf2 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
+        run: |
+          # A release published from the GitHub web page already exists when its tag triggers this run.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" firmware/*.uf2 --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" firmware/*.uf2 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
+          fi
