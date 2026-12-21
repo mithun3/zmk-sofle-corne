@@ -20,8 +20,8 @@ This skill covers the Eyelash Sofle in this repository. For general ZMK behaviou
 
 ## Layers in one line each
 
-- BASE (0): alphas, numbers, `caps_lock` tap-dance (Shift, then Caps Word). Thumbs `&mo 1`, `&mo 2`. Sensor: volume up and down.
-- LOWER (1): F-keys, navigation, media mute, mouse buttons, and mouse move on the inner right column. Sensor: scroll.
+- BASE (0): alphas, numbers, `caps_lock` tap-dance (Shift, then Caps Word). Joystick directions are arrow keys. Thumbs `&mo 1`, `&mo 2`. Sensor: volume up and down.
+- LOWER (1): F-keys, navigation, Alt/GUI/Shift on S/D/F, Command+Z/X/C/V on Z/X/C/V, media mute, mouse buttons, and mouse move on the inner right column. Sensor: scroll.
 - RAISE (2): numpad, symbols, cursor keys. Sensor: scroll.
 - ADJUST (3): Bluetooth profile select and clear, outputs (USB and BLE), RGB modes, `&bootloader`, `&sys_reset`, `&soft_off`. Sensor: scroll.
 
@@ -29,7 +29,7 @@ This skill covers the Eyelash Sofle in this repository. For general ZMK behaviou
 
 1. Quote key positions as matrix indices. Use the table in [reference.md](reference.md#matrix-index-map). Do not reuse `zmk-helpers` `sofle.h` labels: they describe a 60-key layout.
 2. Check that every layer keeps 64 bindings after an edit.
-3. Positions 6, 19, 32, and 45 are the innermost right column. They are `&trans` on BASE and mouse-move bindings on LOWER, RAISE, and ADJUST.
+3. Positions 6, 19, 32, and 45 are the innermost right column (the joystick directions). They are arrow keys on BASE and mouse-move bindings on LOWER, RAISE, and ADJUST.
 4. No combos are defined. To add one, use a `combos` node in the keymap with matrix indices as `key-positions` (see `zmk-core`).
 5. Keymap-only changes: the owner can flash just the left (central) half. Confirm this with the owner first.
 
