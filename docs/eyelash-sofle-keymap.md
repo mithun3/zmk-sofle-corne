@@ -34,6 +34,30 @@ The names in the tables are the keys you would press on BASE. **LOWER + C** mean
 
 Try **LOWER + C** and **LOWER + V** in a scratch document. In a Mac editor that supports word selection, hold **LOWER + S + F** and tap **J** to select a word to the left.
 
+## Handy shortcuts that already work
+
+These need no extra keys. They combine the LOWER modifiers (`S` Option, `D` Command, `F` Shift) with keys that LOWER passes through, such as Backspace, Tab, and the bottom-left Control. Results are standard macOS shortcuts. Some apps change them.
+
+| Hold | macOS result |
+| --- | --- |
+| LOWER + F, tap `Z` | Redo |
+| LOWER + S, tap Backspace | Delete the word to the left |
+| LOWER + S, tap `J` / `L` | Jump to the previous / next word |
+| LOWER + D, tap `J` / `L` | Jump to the start / end of the line |
+| LOWER + S + F, tap `J` / `L` | Select by word |
+| LOWER + D + F, tap `J` / `L` | Select to the start / end of the line |
+| LOWER + D + F, tap `I` / `K` | Select to the start / end of the document |
+| LOWER + Control, tap `J` / `L` | Previous / next desktop (Space) |
+| LOWER + Control, tap `I` | Mission Control |
+| LOWER + D, tap `Q` | Next window of the same app (Command + backtick) |
+| LOWER + D, tap Semicolon / Apostrophe | Back / forward (Command + `[` / `]`), for example in Finder |
+| LOWER + D + F, tap Semicolon / Apostrophe | Previous / next tab in many browsers and editors |
+| Control, tap Tab (add Shift to go back) | Next / previous browser tab |
+| Command, tap Tab | Switch apps |
+| Control + Command, tap `Q` | Lock the screen |
+
+Control is the bottom-left key. Command is the left thumb key next to LOWER.
+
 ## RAISE: symbols and numbers
 
 The number pad uses `7`/`8`/`9` for keypad 7/8/9, `U`/`I`/`O` for 4/5/6, `J`/`K`/`L` for 1/2/3, and `M` for 0. The main Enter becomes keypad Enter. Slash types a **regular period**, not a keypad decimal, and the normal Period key still works. Other hosts may interpret the keypad digits differently when Num Lock is off.
