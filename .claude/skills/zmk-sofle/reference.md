@@ -18,7 +18,7 @@ Total: 64. The right half has 7 columns in rows 0–3 and 6 keys in row 4. Index
 
 Layer use of the innermost right column, from [config/eyelash_sofle.keymap](../../../config/eyelash_sofle.keymap):
 
-- BASE: index 6, 19, 32, 45 are `&trans`.
+- BASE: index 6 is `&kp UP_ARROW`, 19 is `DOWN_ARROW`, 32 is `LEFT_ARROW`, 45 is `RIGHT_ARROW`.
 - LOWER, RAISE, ADJUST: index 6 is `&mmv MOVE_UP`, 19 is `MOVE_DOWN`, 32 is `MOVE_LEFT`, 45 is `MOVE_RIGHT`.
 
 ## Pins and hardware
