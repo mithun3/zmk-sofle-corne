@@ -138,11 +138,11 @@ layers:
   - '{'
   - '}'
   - {t: '$$mdi:menu-up$$', s: '$$mdi:mouse$$'}
-  - F6
+  - {t: /, s: '?'}
   - KP 7
   - KP 8
   - KP 9
-  - F10
+  - '*'
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '`', s: '~'}
