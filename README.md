@@ -68,6 +68,8 @@ git push origin v1.0.0
 
 Use `vMAJOR.MINOR.PATCH`: patch for config tweaks, minor for keymap changes, major for a ZMK version change that needs a settings reset.
 
+You can also publish a release from the GitHub Releases page with a new tag on `main`. The tag build attaches the six files to that release and keeps its title and notes. They appear a few minutes after the release is published.
+
 ## Flashing
 
 1. Put one half into its bootloader (double-tap reset). A USB drive appears.
