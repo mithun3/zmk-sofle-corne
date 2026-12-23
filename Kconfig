@@ -1,0 +1,31 @@
+menuconfig ZMK_SOFLE_TYPING_SPEED
+    bool "Sofle typing-speed crystal animation"
+    depends on (BOARD_EYELASH_SOFLE_LEFT || BOARD_EYELASH_SOFLE_RIGHT)
+    depends on ZMK_SPLIT_BLE
+    depends on ZMK_DISPLAY && ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    depends on SHIELD_NICE_VIEW_GEM
+    depends on NICE_VIEW_WIDGET_STATUS
+    depends on !NICE_VIEW_GEM_ANIMATION
+    depends on !ZMK_SPLIT_ROLE_CENTRAL || ZMK_WPM
+    select ZMK_LOW_PRIORITY_WORK_QUEUE if ZMK_SPLIT_ROLE_CENTRAL
+    default n
+    help
+      Animate the Sofle peripheral crystal while the central reports nonzero WPM.
+      The feature is opt-in and does not change the Corne.
+
+if ZMK_SOFLE_TYPING_SPEED
+
+config ZMK_SOFLE_TYPING_SPEED_REFRESH_MS
+    int "Typing animation state refresh interval in milliseconds"
+    range 250 9000
+    default 2000
+
+config ZMK_SOFLE_TYPING_SPEED_STALE_MS
+    int "Stop animation after stale state in milliseconds"
+    range 1000 60000
+    default 10000
+    help
+      Use the same timing settings on both halves. Allow more than two
+      refresh intervals plus a margin for scheduling and delivery delays.
+
+endif

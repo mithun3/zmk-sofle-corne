@@ -1,0 +1,15 @@
+if(CONFIG_ZMK_SOFLE_TYPING_SPEED)
+  math(EXPR two_refreshes_ms "2 * ${CONFIG_ZMK_SOFLE_TYPING_SPEED_REFRESH_MS}")
+  if(CONFIG_ZMK_SOFLE_TYPING_SPEED_STALE_MS LESS_EQUAL two_refreshes_ms)
+    message(FATAL_ERROR "Typing-speed stale timeout must exceed two refresh intervals to tolerate a missed refresh")
+  endif()
+
+  zephyr_library()
+  zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
+
+  if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+    zephyr_library_sources(src/typing_speed_central.c)
+  else()
+    zephyr_library_sources(src/typing_speed_peripheral.c)
+  endif()
+endif()

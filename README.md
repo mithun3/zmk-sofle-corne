@@ -89,6 +89,8 @@ All four halves use the [nice-view-gem](https://github.com/M165437/nice-view-gem
 - Left half: layer, Bluetooth profile, USB or BLE output, battery, typing speed.
 - Right half: battery, link to the left half, and a still image that changes on each restart.
 
+The [Sofle typing-speed prototype](docs/typing-speed-classifier.md) can animate the right crystal while typing. It is off by default and has not been tested on hardware.
+
 The screen is chosen by the last word on each `shield:` line in `build.yaml` and is fixed when the firmware is built. `nice_view` gives the stock ZMK screen instead.
 
 ## Local builds
