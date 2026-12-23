@@ -84,12 +84,12 @@ The left half of each keyboard is built with [ZMK Studio](https://zmk.studio) su
 
 ## Display screens
 
-All four halves use the [nice-view-gem](https://github.com/M165437/nice-view-gem) screen with its animation turned off.
+All four halves use the [nice-view-gem](https://github.com/M165437/nice-view-gem) screen with its stock animation turned off.
 
 - Left half: layer, Bluetooth profile, USB or BLE output, battery, typing speed.
 - Right half: battery, link to the left half, and a still image that changes on each restart.
 
-The [Sofle typing-speed prototype](docs/typing-speed-classifier.md) can animate the right crystal while typing. It is off by default and has not been tested on hardware.
+This branch's CI builds enable the [typing-speed prototype](docs/typing-speed-classifier.md) on both Sofle halves. The right crystal animates while typing and slows to a still frame after typing stops. Hardware validation is pending.
 
 The screen is chosen by the last word on each `shield:` line in `build.yaml` and is fixed when the firmware is built. `nice_view` gives the stock ZMK screen instead.
 

@@ -1,6 +1,6 @@
 # Sofle typing-speed display prototype
 
-**Default off.** The prototype animates the right crystal when the left half reports typing activity. Firmware uses only `STOPPED` (0) and `MEDIUM` (1). `FAST` (2) is reserved for the host classifier until owner samples establish thresholds and dwell times. No keymap, host role or stock build option changes are needed.
+**Enabled for the Sofle pair in this branch's CI builds; off by default in Kconfig.** The prototype animates the right crystal when the left half reports typing activity. Firmware uses only `STOPPED` (0) and `MEDIUM` (1). `FAST` (2) is reserved for the host classifier until owner samples establish thresholds and dwell times.
 
 ## Signal and display
 
@@ -20,7 +20,9 @@ This prototype uses the [internal `tspeed` behavior](../dts/bindings/behaviors/z
 
 ## Building and verification
 
-Use a west workspace populated from [the manifest](../config/west.yml). Follow [the matrix](../build.yaml), including the left Studio snippet and flags. To test, append `-DCONFIG_ZMK_SOFLE_TYPING_SPEED=y` to the CMake arguments for **both Sofle display builds only**, not the shared `.conf` or reset targets. Use fresh build directories. [Kconfig](../Kconfig) requires split BLE, the custom gem status screen, stock animation off and WPM on the central. The [module](../zephyr/module.yml) registers the board and binding roots. The Sofle `tspeed` node is present even with the option off, but no driver is linked.
+Download the archive from **Actions → Build ZMK firmware → Summary → Artifacts** for the test commit. Use `eyelash_sofle_left.uf2` and `eyelash_sofle_right.uf2` from the same archive, not the settings reset image. [The matrix](../build.yaml) sets `-DCONFIG_ZMK_SOFLE_TYPING_SPEED=y` only for these two builds. Remove the flag from both before merging if the prototype should remain off.
+
+For local builds, use a west workspace populated from [the manifest](../config/west.yml) and fresh build directories. [Kconfig](../Kconfig) requires split BLE, the custom gem status screen, stock animation off and WPM on the central. The [module](../zephyr/module.yml) registers the board and binding roots. The Sofle `tspeed` node is present even with the option off, but no driver is linked.
 
 Use identical `CONFIG_ZMK_SOFLE_TYPING_SPEED_REFRESH_MS` and `CONFIG_ZMK_SOFLE_TYPING_SPEED_STALE_MS` settings on both halves. [CMake](../CMakeLists.txt) checks each build independently: `stale > 2 × refresh` leaves room for one missed refresh. It cannot check the other image or guarantee delivery. The defaults leave `10000 − 2 × 2000 = 6000 ms` for additional delay after one miss.
 

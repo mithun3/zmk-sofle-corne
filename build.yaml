@@ -5,10 +5,11 @@ include:
   - board: eyelash_sofle_left
     shield: nice_view_gem
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_SOFLE_TYPING_SPEED=y
     artifact-name: eyelash_sofle_left
   - board: eyelash_sofle_right
     shield: nice_view_gem
+    cmake-args: -DCONFIG_ZMK_SOFLE_TYPING_SPEED=y
     artifact-name: eyelash_sofle_right
   - board: eyelash_sofle_left
     shield: settings_reset
