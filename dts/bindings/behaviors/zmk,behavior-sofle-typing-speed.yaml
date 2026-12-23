@@ -1,0 +1,5 @@
+description: Internal split behavior for Sofle typing-speed display state (0 stopped, 1 medium)
+
+compatible: "zmk,behavior-sofle-typing-speed"
+
+include: one_param.yaml

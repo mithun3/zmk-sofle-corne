@@ -16,6 +16,13 @@
     model = "eyelash_sofle";
     compatible = "eyelashperipherals,eyelash_sofle";
 
+    behaviors {
+        tspeed: tspeed {
+            compatible = "zmk,behavior-sofle-typing-speed";
+            #binding-cells = <1>;
+        };
+    };
+
     chosen {
         zephyr,code-partition = &code_partition;
         zephyr,sram = &sram0;
