@@ -118,7 +118,7 @@ static void start_display(struct k_work *work) {
             return;
         }
     }
-    lv_timer_reset(frame_timer);
+    lv_timer_ready(frame_timer);
     lv_timer_resume(frame_timer);
     running = true;
 }

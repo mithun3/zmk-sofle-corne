@@ -6,11 +6,11 @@ menuconfig ZMK_SOFLE_TYPING_SPEED
     depends on SHIELD_NICE_VIEW_GEM
     depends on NICE_VIEW_WIDGET_STATUS
     depends on !NICE_VIEW_GEM_ANIMATION
-    depends on !ZMK_SPLIT_ROLE_CENTRAL || ZMK_WPM
     select ZMK_LOW_PRIORITY_WORK_QUEUE if ZMK_SPLIT_ROLE_CENTRAL
     default n
     help
-      Animate the Sofle peripheral crystal while the central reports nonzero WPM.
+      Start the Sofle peripheral crystal on key-down and slow it after 300 ms
+      without another press. The central WPM gauge is independent.
       The feature is opt-in and does not change the Corne.
 
 if ZMK_SOFLE_TYPING_SPEED

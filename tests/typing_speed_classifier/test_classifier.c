@@ -1,3 +1,4 @@
+#include "../../src/typing_speed_activity.h"
 #include "../../src/typing_speed_animation.h"
 #include "../../src/typing_speed_classifier.h"
 
@@ -175,6 +176,47 @@ static void test_invalid_configuration(void) {
     assert(typing_speed_classifier_tick(NULL, 0) == -EINVAL);
 }
 
+static void test_slow_taps_start_and_stop_independently(void) {
+    struct typing_speed_activity activity = {0};
+    uint32_t first = UINT32_MAX - 100;
+
+    assert(typing_speed_activity_update(&activity, first, first, 2000));
+    assert(activity.state == TYPING_SPEED_MEDIUM);
+    assert(activity.next_check_ms == 300);
+    assert(!typing_speed_activity_update(&activity, first, first + 299, 2000));
+    assert(activity.next_check_ms == 1);
+    assert(typing_speed_activity_update(&activity, first, first + 300, 2000));
+    assert(activity.state == TYPING_SPEED_STOPPED);
+    assert(activity.next_check_ms == 0);
+
+    uint32_t second = first + 700;
+    assert(typing_speed_activity_update(&activity, second, second + 15, 2000));
+    assert(activity.state == TYPING_SPEED_MEDIUM);
+    assert(activity.next_check_ms == 285);
+    assert(typing_speed_activity_update(&activity, second, second + 300, 2000));
+    assert(!typing_speed_activity_update(&activity, second, second + 2000, 2000));
+    assert(activity.state == TYPING_SPEED_STOPPED);
+}
+
+static void test_continuous_typing_refreshes_without_restarting(void) {
+    struct typing_speed_activity activity = {0};
+    assert(typing_speed_activity_update(&activity, 0, 0, 2000));
+    for (uint32_t now = 200; now < 2000; now += 200) {
+        assert(!typing_speed_activity_update(&activity, now, now, 2000));
+        assert(activity.state == TYPING_SPEED_MEDIUM);
+    }
+    assert(activity.next_check_ms == 200);
+    assert(typing_speed_activity_update(&activity, 1800, 2000, 2000));
+    assert(activity.state == TYPING_SPEED_MEDIUM);
+    assert(activity.next_check_ms == 100);
+
+    assert(!typing_speed_activity_update(&activity, 2099, 2100, 2000));
+    assert(activity.next_check_ms == 299);
+    assert(typing_speed_activity_update(&activity, 2099, 2399, 2000));
+    assert(activity.state == TYPING_SPEED_STOPPED);
+    assert(activity.next_check_ms == 0);
+}
+
 static void test_stop_slows_then_freezes(void) {
     struct typing_speed_animation animation = {0};
     uint32_t start = UINT32_MAX - 200;
@@ -245,6 +287,8 @@ int main(void) {
     test_zero_stops_immediately_and_clears_pending();
     test_timer_wraparound();
     test_invalid_configuration();
+    test_slow_taps_start_and_stop_independently();
+    test_continuous_typing_refreshes_without_restarting();
     test_stop_slows_then_freezes();
     test_stop_between_frames();
     test_refresh_resumes_and_bounds_motion();
